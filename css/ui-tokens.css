@@ -1,0 +1,364 @@
+/* ==========================================================================
+   CoverLab UI Style Tokens
+   Three selectable UI/UX styles alongside the default Glass look:
+     - data-style="neu"    -> Neumorphism (light + prefers-color-scheme dark)
+     - data-style="clay"   -> Claymorphism (light + prefers-color-scheme dark)
+     - data-style="brutal" -> Neo-brutalism (light + prefers-color-scheme dark)
+   Default (no attribute or data-style="glass") leaves CoverLab Glass untouched.
+
+   Note: Shadow pair tokens use --sh1 / --sh2 so they never collide with
+   CoverLab's existing surface variables --s1 / --s2 in css/app.css.
+   ========================================================================== */
+
+/* ---------- 1. Neumorphism (Light) ---------- */
+html[data-style="neu"] {
+  color-scheme: light;
+  --ui-bg: #e0e5ec;
+  --ui-sf: #e0e5ec;
+  --ui-sf2: #d6dce6;
+  --ui-ink: #3d4468;
+  --ui-mut: #6a7290;
+  --ui-acc: #4f5fe8;
+  --ui-on: #ffffff;
+  --ui-danger: #c62828;
+  --ui-warn: #b45309;
+  --sh1: #b8c0cc;
+  --sh2: #ffffff;
+  --ui-bd: 0px solid transparent;
+  --ui-bc: transparent;
+  --ui-r: 16px;
+  --ui-r-btn: 16px;
+  --ui-r-sm: 12px;
+  --ui-sh-card: 8px 8px 16px var(--sh1), -8px -8px 16px var(--sh2);
+  --ui-sh-btn: 5px 5px 10px var(--sh1), -5px -5px 10px var(--sh2);
+  --ui-sh-btn-hover: 7px 7px 14px var(--sh1), -7px -7px 14px var(--sh2);
+  --ui-sh-btn-act: inset 4px 4px 8px var(--sh1), inset -4px -4px 8px var(--sh2);
+  --ui-sh-in: inset 4px 4px 8px var(--sh1), inset -4px -4px 8px var(--sh2);
+  --ui-in-bg: transparent;
+  --ui-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ui-btn-w: 600;
+  --ui-btn-tf: none;
+  --ui-hv-tf: none;
+  --ui-ac-tf: none;
+
+  /* Map safely onto CoverLab surface & theme variables */
+  --bg: var(--ui-bg);
+  --s1: var(--ui-sf);
+  --s2: var(--ui-sf2);
+  --ink: var(--ui-ink);
+  --mut: var(--ui-mut);
+  --line: rgba(61, 68, 104, 0.14);
+  --acc: var(--ui-acc);
+  --on: var(--ui-on);
+  --dot: rgba(61, 68, 104, 0.12);
+  --danger: var(--ui-danger);
+  --ui: var(--ui-font);
+  --r-sm: var(--ui-r-sm);
+  --r-md: var(--ui-r);
+  --r-lg: var(--ui-r);
+}
+
+/* ---------- 1. Neumorphism (Dark counterpart) ---------- */
+@media (prefers-color-scheme: dark) {
+  html[data-style="neu"] {
+    color-scheme: dark;
+    --ui-bg: #232833;
+    --ui-sf: #232833;
+    --ui-sf2: #2b3140;
+    --ui-ink: #e4e8f2;
+    --ui-mut: #9aa3ba;
+    --ui-acc: #6b7cff;
+    --ui-on: #ffffff;
+    --ui-danger: #ff8a80;
+    --ui-warn: #fbbf24;
+    --sh1: rgba(0, 0, 0, 0.55);
+    --sh2: rgba(255, 255, 255, 0.06);
+    --line: rgba(228, 232, 242, 0.12);
+    --dot: rgba(228, 232, 242, 0.08);
+  }
+}
+
+/* ---------- 2. Claymorphism (Light) ---------- */
+html[data-style="clay"] {
+  color-scheme: light;
+  --ui-bg: #ffe8f1;
+  --ui-sf: #fff1f7;
+  --ui-sf2: #ffdce9;
+  --ui-ink: #4a2740;
+  --ui-mut: #85587a;
+  --ui-acc: #ff6fa8;
+  --ui-on: #ffffff;
+  --ui-danger: #b91c4b;
+  --ui-warn: #b45309;
+  --sh1: rgba(196, 118, 152, 0.34);
+  --sh2: rgba(214, 152, 182, 0.45);
+  --ui-bd: 0px solid transparent;
+  --ui-bc: transparent;
+  --ui-r: 24px;
+  --ui-r-btn: 24px;
+  --ui-r-sm: 18px;
+  --ui-sh-card: 10px 10px 22px var(--sh1), inset -6px -6px 12px var(--sh2), inset 6px 6px 12px rgba(255, 255, 255, 0.35);
+  --ui-sh-btn: 6px 6px 14px var(--sh1), inset -4px -4px 8px var(--sh2), inset 4px 4px 8px rgba(255, 255, 255, 0.4);
+  --ui-sh-btn-hover: 8px 10px 18px var(--sh1), inset -4px -4px 8px var(--sh2), inset 4px 4px 8px rgba(255, 255, 255, 0.4);
+  --ui-sh-btn-act: 2px 2px 6px var(--sh1), inset 4px 4px 8px var(--sh2), inset -3px -3px 6px rgba(255, 255, 255, 0.35);
+  --ui-sh-in: inset 3px 3px 8px var(--sh2), inset -3px -3px 8px rgba(255, 255, 255, 0.55);
+  --ui-in-bg: rgba(255, 255, 255, 0.35);
+  --ui-font: ui-rounded, Nunito, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ui-btn-w: 700;
+  --ui-btn-tf: none;
+  --ui-hv-tf: translateY(-1px);
+  --ui-ac-tf: scale(0.95);
+
+  /* Map safely onto CoverLab surface & theme variables */
+  --bg: var(--ui-bg);
+  --s1: var(--ui-sf);
+  --s2: var(--ui-sf2);
+  --ink: var(--ui-ink);
+  --mut: var(--ui-mut);
+  --line: rgba(74, 39, 64, 0.14);
+  --acc: var(--ui-acc);
+  --on: var(--ui-on);
+  --dot: rgba(133, 88, 122, 0.14);
+  --danger: var(--ui-danger);
+  --ui: var(--ui-font);
+  --r-sm: var(--ui-r-sm);
+  --r-md: var(--ui-r);
+  --r-lg: var(--ui-r);
+}
+
+/* ---------- 2. Claymorphism (Dark counterpart) ---------- */
+@media (prefers-color-scheme: dark) {
+  html[data-style="clay"] {
+    color-scheme: dark;
+    --ui-bg: #2a1d28;
+    --ui-sf: #362534;
+    --ui-sf2: #442f42;
+    --ui-ink: #fcebf3;
+    --ui-mut: #d1a6c2;
+    --ui-acc: #ff7ab0;
+    --ui-on: #26121f;
+    --ui-danger: #ff8ca3;
+    --ui-warn: #fcd34d;
+    --sh1: rgba(0, 0, 0, 0.48);
+    --sh2: rgba(0, 0, 0, 0.36);
+    --ui-sh-card: 10px 10px 22px var(--sh1), inset -6px -6px 12px var(--sh2), inset 6px 6px 12px rgba(255, 210, 232, 0.1);
+    --ui-sh-btn: 6px 6px 14px var(--sh1), inset -4px -4px 8px var(--sh2), inset 4px 4px 8px rgba(255, 210, 232, 0.12);
+    --ui-sh-btn-hover: 8px 10px 18px var(--sh1), inset -4px -4px 8px var(--sh2), inset 4px 4px 8px rgba(255, 210, 232, 0.14);
+    --ui-sh-btn-act: 2px 2px 6px var(--sh1), inset 4px 4px 8px var(--sh2), inset -3px -3px 6px rgba(255, 210, 232, 0.08);
+    --ui-sh-in: inset 3px 3px 8px var(--sh2), inset -3px -3px 8px rgba(255, 210, 232, 0.06);
+    --ui-in-bg: rgba(255, 255, 255, 0.06);
+    --line: rgba(252, 235, 243, 0.14);
+    --dot: rgba(252, 235, 243, 0.08);
+  }
+}
+
+/* ---------- 3. Neo-brutalism (Light) ---------- */
+html[data-style="brutal"] {
+  color-scheme: light;
+  --ui-bg: #fff3c4;
+  --ui-sf: #ffffff;
+  --ui-sf2: #ffe588;
+  --ui-ink: #000000;
+  --ui-mut: #333333;
+  --ui-acc: #ff5c8a;
+  --ui-on: #000000;
+  --ui-danger: #d90429;
+  --ui-warn: #b45309;
+  --bc: #000000;
+  --ui-bd: 3px solid var(--bc);
+  --ui-bc: #000000;
+  --ui-r: 0px;
+  --ui-r-btn: 0px;
+  --ui-r-sm: 0px;
+  --ui-sh-card: 6px 6px 0 var(--bc);
+  --ui-sh-btn: 4px 4px 0 var(--bc);
+  --ui-sh-btn-hover: 2px 2px 0 var(--bc);
+  --ui-sh-btn-act: 0 0 0 var(--bc);
+  --ui-sh-in: none;
+  --ui-in-bg: var(--ui-sf);
+  --ui-font: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --ui-btn-w: 800;
+  --ui-btn-tf: uppercase;
+  --ui-hv-tf: translate(2px, 2px);
+  --ui-ac-tf: translate(4px, 4px);
+
+  /* Map safely onto CoverLab surface & theme variables */
+  --bg: var(--ui-bg);
+  --s1: var(--ui-sf);
+  --s2: var(--ui-sf2);
+  --ink: var(--ui-ink);
+  --mut: var(--ui-mut);
+  --line: var(--bc);
+  --acc: var(--ui-acc);
+  --on: var(--ui-on);
+  --dot: rgba(0, 0, 0, 0.22);
+  --danger: var(--ui-danger);
+  --ui: var(--ui-font);
+  --r-sm: 0px;
+  --r-md: 0px;
+  --r-lg: 0px;
+}
+
+/* ---------- 3. Neo-brutalism (Dark counterpart) ---------- */
+@media (prefers-color-scheme: dark) {
+  html[data-style="brutal"] {
+    color-scheme: dark;
+    --ui-bg: #16161a;
+    --ui-sf: #232329;
+    --ui-sf2: #2f2f38;
+    --ui-ink: #ffffff;
+    --ui-mut: #c9c9d1;
+    --ui-acc: #ff5c8a;
+    --ui-on: #000000;
+    --ui-danger: #ff6b6b;
+    --ui-warn: #fde047;
+    --bc: #f5f5f5;
+    --line: var(--bc);
+    --dot: rgba(245, 245, 245, 0.16);
+  }
+}
+
+/* ---------- 4. Chunky 3D keys (Dark default) ---------- */
+html[data-style="chunky"] {
+  color-scheme: dark;
+  --ui-bg: #131a33;
+  --ui-sf: #1c2547;
+  --ui-sf2: #253059;
+  --ui-ink: #eef1ff;
+  --ui-mut: #9eabd6;
+  --pr: #6f8bff;
+  --ui-acc: var(--pr);
+  --ui-on: #0b1130;
+  --ui-danger: #ff7a8a;
+  --ui-warn: #fbbf24;
+  --bc: #0a0f24;
+  --ui-bd: 2px solid var(--bc);
+  --ui-bc: #0a0f24;
+  --ui-r: 16px;
+  --ui-r-btn: 16px;
+  --ui-r-sm: 12px;
+  --ui-sh-card: 0 6px 0 var(--bc);
+  --ui-sh-btn: 0 5px 0 var(--bc);
+  --ui-sh-btn-hover: 0 7px 0 var(--bc);
+  --ui-sh-btn-act: 0 0 0 var(--bc);
+  --ui-sh-in: inset 0 2px 0 rgba(0, 0, 0, 0.25);
+  --ui-in-bg: var(--ui-sf);
+  --ui-font: ui-rounded, "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --ui-btn-w: 800;
+  --ui-btn-tf: none;
+  --ui-hv-tf: translateY(-2px);
+  --ui-ac-tf: translateY(5px);
+
+  /* Essential effect accents */
+  --acc2: color-mix(in srgb, var(--pr) 40%, #22d3ee);
+  --acc3: color-mix(in srgb, var(--pr) 50%, #f472b6);
+  --blob-op: 0.5;
+
+  /* Map safely onto CoverLab surface & theme variables */
+  --bg: var(--ui-bg);
+  --s1: var(--ui-sf);
+  --s2: var(--ui-sf2);
+  --ink: var(--ui-ink);
+  --mut: var(--ui-mut);
+  --line: rgba(158, 171, 214, 0.24);
+  --acc: var(--ui-acc);
+  --on: var(--ui-on);
+  --dot: rgba(111, 139, 255, 0.18);
+  --danger: var(--ui-danger);
+  --ui: var(--ui-font);
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 16px;
+}
+
+/* ---------- 4. Chunky 3D keys (Light counterpart) ---------- */
+@media (prefers-color-scheme: light) {
+  html[data-style="chunky"] {
+    color-scheme: light;
+    --ui-bg: #eef2ff;
+    --ui-sf: #ffffff;
+    --ui-sf2: #dfe6ff;
+    --ui-ink: #131a33;
+    --ui-mut: #4d5b86;
+    --pr: #4f6bff;
+    --ui-acc: var(--pr);
+    --ui-on: #ffffff;
+    --ui-danger: #c62828;
+    --ui-warn: #b45309;
+    --bc: #1e2a55;
+    --ui-bc: #1e2a55;
+    --ui-sh-in: inset 0 2px 0 rgba(30, 42, 85, 0.08);
+    --line: rgba(30, 42, 85, 0.16);
+    --dot: rgba(79, 107, 255, 0.16);
+    --blob-op: 0.34;
+  }
+}
+
+/* ---------- 5. Hand-drawn sketch (Dark default) ---------- */
+html[data-style="sketch"] {
+  color-scheme: dark;
+  --ui-bg: #1f2023;
+  --ui-sf: #2a2b2f;
+  --ui-sf2: #35373c;
+  --ui-ink: #f1efe6;
+  --ui-mut: #b4b2a6;
+  --pr: #ffd166;
+  --ui-acc: var(--pr);
+  --ui-on: #1f2023;
+  --ui-danger: #ff8a80;
+  --ui-warn: #ffd166;
+  --bc: #e8e6dc;
+  --ui-bd: 2px solid var(--bc);
+  --ui-bc: #e8e6dc;
+  --ui-r: 14px 4px 16px 5px;
+  --ui-r-btn: 14px 4px 16px 5px;
+  --ui-r-sm: 11px 3px 12px 4px;
+  --ui-sh-card: 3px 3px 0 var(--bc);
+  --ui-sh-btn: 2px 2px 0 var(--bc);
+  --ui-sh-btn-hover: 3px 3px 0 var(--bc);
+  --ui-sh-btn-act: 0 0 0 var(--bc);
+  --ui-sh-in: none;
+  --ui-in-bg: var(--ui-sf);
+  --ui-font: "Comic Sans MS", "Segoe Print", "Bradley Hand", "Marker Felt", cursive;
+  --ui-btn-w: 700;
+  --ui-btn-tf: none;
+  --ui-hv-tf: rotate(-1.2deg);
+  --ui-ac-tf: translate(2px, 2px);
+
+  /* Map safely onto CoverLab surface & theme variables */
+  --bg: var(--ui-bg);
+  --s1: var(--ui-sf);
+  --s2: var(--ui-sf2);
+  --ink: var(--ui-ink);
+  --mut: var(--ui-mut);
+  --line: rgba(232, 230, 220, 0.35);
+  --acc: var(--ui-acc);
+  --on: var(--ui-on);
+  --dot: rgba(232, 230, 220, 0.16);
+  --danger: var(--ui-danger);
+  --ui: var(--ui-font);
+  --r-sm: 11px 3px 12px 4px;
+  --r-md: 14px 4px 16px 5px;
+  --r-lg: 14px 4px 16px 5px;
+}
+
+/* ---------- 5. Hand-drawn sketch (Light counterpart) ---------- */
+@media (prefers-color-scheme: light) {
+  html[data-style="sketch"] {
+    color-scheme: light;
+    --ui-bg: #fbf8f0;
+    --ui-sf: #fffdf7;
+    --ui-sf2: #f1ebde;
+    --ui-ink: #1f2023;
+    --ui-mut: #56534b;
+    --pr: #eab308;
+    --ui-acc: var(--pr);
+    --ui-on: #1f2023;
+    --ui-danger: #b91c1c;
+    --ui-warn: #92400e;
+    --bc: #1f2023;
+    --ui-bc: #1f2023;
+    --line: rgba(31, 32, 35, 0.28);
+    --dot: rgba(31, 32, 35, 0.14);
+  }
+}

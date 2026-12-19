@@ -1,0 +1,845 @@
+/* ==========================================================================
+   CoverLab UI Style Components (Scoped strictly to neu / clay / brutal)
+   - Zero layout/position changes: only colours, surfaces, borders, radii,
+     shadows, fonts, and interaction states change.
+   - Default (glass) is completely untouched.
+   - The A4 cover preview (.page) inside .sheetwrap / .thumb / #peek / #printRoot
+     is completely isolated and never affected by UI styles.
+   ========================================================================== */
+
+/* Shared theme-menu section headings (visible in ALL styles including Glass) */
+.pop-m {
+  max-height: calc(100dvh - var(--nav) - 24px);
+  overflow-y: auto;
+}
+.pop-sep {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--line);
+}
+.pop-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mut);
+  padding: 6px 10px 4px;
+}
+.pop-group {
+  display: grid;
+  gap: 2px;
+}
+.opt-b .sw-style {
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+}
+.opt-b .sw-style::after {
+  display: none;
+}
+
+/* ---------- Kill Glass ambient layers when non-glass style is active ---------- */
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"])::before,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) body::before,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) body::after {
+  display: none !important;
+  animation: none !important;
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .panel::before,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .panel::after,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) dialog#helpDlg::before,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) #peek::before,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .vbar::before,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .btn::after,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .credit::after {
+  display: none !important;
+}
+
+/* ---------- Global base ---------- */
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) body {
+  background: var(--ui-bg);
+  color: var(--ui-ink);
+  font-family: var(--ui-font);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) :focus-visible {
+  outline: 2px solid var(--ui-acc);
+  outline-offset: 3px;
+}
+
+/* ---------- Navbar ---------- */
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .nav {
+  background: var(--ui-sf);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom: var(--ui-bd);
+  box-shadow: var(--ui-sh-btn);
+}
+html[data-style="neu"] .nav {
+  box-shadow: 0 6px 14px var(--sh1);
+}
+html[data-style="clay"] .nav {
+  box-shadow: 0 8px 20px var(--sh1), inset 0 -4px 10px var(--sh2);
+}
+html[data-style="brutal"] .nav {
+  border-bottom: 3px solid var(--bc);
+  box-shadow: 0 4px 0 var(--bc);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .brand {
+  color: var(--ui-ink);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .brand svg {
+  filter: none;
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .brand b {
+  color: var(--ui-acc);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .nav-links a {
+  color: var(--ui-mut);
+  font-weight: 600;
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .nav-links a:hover,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .nav-links a[aria-current="page"] {
+  color: var(--ui-ink);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .nav-links a[aria-current="page"] {
+  box-shadow: inset 0 -3px 0 var(--ui-acc);
+}
+
+/* ---------- Hero ---------- */
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .hero h1 {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--ui-ink);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .hero .lead {
+  color: var(--ui-mut);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .boot,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .facts li {
+  background: var(--ui-sf);
+  color: var(--ui-ink);
+  border: var(--ui-bd);
+  border-radius: var(--ui-r-sm);
+  box-shadow: var(--ui-sh-btn);
+}
+
+/* ---------- Panels & Cards ---------- */
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .panel,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .card,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .uni-block,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .uni-panel,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .cdcard,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) details.tsz,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .who,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .seo-preview-card,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .si-item,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .guide-card,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .seo-steps li,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .seo-note,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .tut-card,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .about-card,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .notfound-box,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .faq-item {
+  background: var(--ui-sf);
+  border: var(--ui-bd);
+  border-radius: var(--ui-r);
+  box-shadow: var(--ui-sh-card);
+  color: var(--ui-ink);
+}
+html[data-style="neu"] :is(.card, .uni-block, .uni-panel, .cdcard, details.tsz, .who) {
+  box-shadow: 5px 5px 10px var(--sh1), -5px -5px 10px var(--sh2);
+}
+html[data-style="clay"] :is(.card, .uni-block, .uni-panel, .cdcard, details.tsz, .who) {
+  box-shadow: 6px 6px 14px var(--sh1), inset -4px -4px 8px var(--sh2), inset 4px 4px 8px rgba(255, 255, 255, 0.35);
+}
+html[data-style="brutal"] :is(.card, .uni-block, .uni-panel, .cdcard, details.tsz, .who, .guide-card, .si-item, .tut-card, .about-card, .faq-item) {
+  box-shadow: 4px 4px 0 var(--bc);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .guide-card:hover {
+  border-color: var(--ui-acc);
+  box-shadow: var(--ui-sh-btn-hover);
+  transform: var(--ui-hv-tf);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .who-i {
+  background: var(--ui-acc);
+  color: var(--ui-on);
+  border: var(--ui-bd);
+  border-radius: var(--ui-r-sm);
+  box-shadow: var(--ui-sh-btn);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .pv-head,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .pv-foot,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .form-foot,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .step-nav,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .uni-panel-foot,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .seo-section,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) footer.foot,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .foot-links {
+  border-color: var(--line);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .sec::after {
+  background: var(--line);
+}
+
+/* ---------- Buttons (primary, secondary, ghost, danger, icon + all states) ---------- */
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .btn {
+  background: var(--ui-sf);
+  color: var(--ui-ink);
+  border: var(--ui-bd);
+  border-radius: var(--ui-r-btn);
+  box-shadow: var(--ui-sh-btn);
+  font-family: var(--ui-font);
+  font-weight: var(--ui-btn-w);
+  text-transform: var(--ui-btn-tf);
+  filter: none;
+  transition: box-shadow 0.16s ease, transform 0.14s ease, background-color 0.16s ease, color 0.16s ease;
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .btn:hover:not(:disabled) {
+  transform: var(--ui-hv-tf);
+  box-shadow: var(--ui-sh-btn-hover);
+  border-color: var(--ui-bc);
+  filter: none;
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .btn:active:not(:disabled) {
+  transform: var(--ui-ac-tf);
+  box-shadow: var(--ui-sh-btn-act);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .btn:focus-visible {
+  outline: 2px solid var(--ui-acc);
+  outline-offset: 3px;
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .btn:disabled,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .btn.is-loading {
+  pointer-events: none;
+  cursor: progress;
+  position: relative;
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .btn.is-loading::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  display: inline-block;
+  flex: none;
+  animation: clUiSpin 0.65s linear infinite;
+}
+@keyframes clUiSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Primary button */
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .btn--primary {
+  background: var(--ui-acc);
+  color: var(--ui-on);
+  border: var(--ui-bd);
+}
+html[data-style="neu"] .btn--primary {
+  box-shadow: 5px 5px 10px var(--sh1), -5px -5px 10px var(--sh2);
+}
+html[data-style="neu"] .btn--primary:hover:not(:disabled) {
+  box-shadow: 7px 7px 14px var(--sh1), -7px -7px 14px var(--sh2);
+}
+html[data-style="neu"] .btn--primary:active:not(:disabled) {
+  box-shadow: inset 3px 3px 7px rgba(0, 0, 0, 0.28), inset -3px -3px 7px rgba(255, 255, 255, 0.18);
+}
+html[data-style="clay"] .btn--primary {
+  box-shadow: 6px 6px 14px var(--sh1), inset -4px -4px 8px rgba(0, 0, 0, 0.18), inset 4px 4px 8px rgba(255, 255, 255, 0.4);
+}
+html[data-style="clay"] .btn--primary:hover:not(:disabled) {
+  box-shadow: 8px 10px 18px var(--sh1), inset -4px -4px 8px rgba(0, 0, 0, 0.16), inset 4px 4px 8px rgba(255, 255, 255, 0.45);
+}
+html[data-style="brutal"] .btn--primary {
+  border: 3px solid var(--bc);
+  box-shadow: 4px 4px 0 var(--bc);
+}
+
+/* Ghost & Danger buttons */
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .btn--ghost {
+  background: transparent;
+  box-shadow: none;
+  border-color: transparent;
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .btn.danger {
+  color: var(--ui-danger);
+}
+html[data-style="brutal"] .btn.danger {
+  border-color: var(--bc);
+}
+html[data-style="brutal"] .btn--sm,
+html[data-style="brutal"] .pv-head .btn {
+  letter-spacing: 0.01em;
+}
+/* Ensure Neo-brutalism button labels never clip inside narrow preview toolbar */
+html[data-style="brutal"] .pv-head .btn {
+  font-size: 12px;
+}
+
+/* ---------- Inputs, Selects & Inline Validation ---------- */
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .fld input,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .fld select,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .preset-row select,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .stp input,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .uni-search input,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .exp-row select,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .colorrow input[type="color"] {
+  background: var(--ui-in-bg);
+  color: var(--ui-ink);
+  border: var(--ui-bd);
+  border-radius: var(--ui-r-sm);
+  box-shadow: var(--ui-sh-in);
+  font-family: var(--ui-font);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .fld input::placeholder,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .uni-search input::placeholder {
+  color: var(--ui-mut);
+  opacity: 0.85;
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .fld input:focus,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .fld select:focus,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .stp input:focus,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .uni-search input:focus,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .exp-row select:focus {
+  outline: 2px solid var(--ui-acc);
+  outline-offset: 2px;
+  border-color: var(--ui-acc);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .fld input[aria-invalid="true"],
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .fld select[aria-invalid="true"] {
+  outline: 2px solid var(--ui-danger);
+  outline-offset: 1px;
+  border-color: var(--ui-danger);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .fld label,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .cap,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .hint,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .pdf-note,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .exp-row label {
+  color: var(--ui-mut);
+}
+
+/* ---------- Tabs & Segmented Mode Controls ---------- */
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .mode,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .tabs {
+  background: var(--ui-in-bg);
+  border: var(--ui-bd);
+  border-radius: var(--ui-r);
+  box-shadow: var(--ui-sh-in);
+}
+html[data-style="brutal"] .mode,
+html[data-style="brutal"] .tabs {
+  background: var(--ui-sf);
+  border: 3px solid var(--bc);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .seg,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .tab {
+  color: var(--ui-mut);
+  font-weight: var(--ui-btn-w);
+  border-radius: var(--ui-r-sm);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .seg:hover,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .tab:hover {
+  color: var(--ui-ink);
+  background: transparent;
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .seg[aria-pressed="true"],
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .tab[aria-selected="true"] {
+  background: var(--ui-sf);
+  color: var(--ui-ink);
+  box-shadow: var(--ui-sh-btn);
+}
+html[data-style="brutal"] .seg[aria-pressed="true"],
+html[data-style="brutal"] .tab[aria-selected="true"] {
+  background: var(--ui-acc);
+  color: var(--ui-on);
+  box-shadow: inset 0 0 0 2px var(--bc);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .tab[aria-selected="true"] .tn {
+  background: var(--ui-acc);
+  color: var(--ui-on);
+}
+html[data-style="brutal"] .tab[aria-selected="true"] .tn {
+  background: var(--bc);
+  color: var(--ui-sf);
+}
+html[data-style="brutal"] .seg[aria-pressed="true"]::after,
+html[data-style="brutal"] .tab[aria-selected="true"]::after {
+  display: none;
+}
+
+/* ---------- Template, Palette, Font, University Cards & Chips ---------- */
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .tpl,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .pal,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .fnt,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .uni-card,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .uni-chip,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .uni-tab {
+  background: var(--ui-sf);
+  color: var(--ui-ink);
+  border: var(--ui-bd);
+  border-radius: var(--ui-r-sm);
+  box-shadow: var(--ui-sh-btn);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .uni-card:hover,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .uni-chip:hover {
+  background: var(--ui-sf2);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .uni-current .logoprev.is-empty {
+  background: var(--ui-sf2);
+  border-color: var(--line);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .tpl[aria-checked="true"],
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .pal[aria-checked="true"],
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .fnt[aria-checked="true"],
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .uni-card.is-selected {
+  outline: 2px solid var(--ui-acc);
+  outline-offset: 2px;
+  border-color: var(--ui-acc);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .uni-tab[aria-selected="true"] {
+  background: var(--ui-acc);
+  color: var(--ui-on);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .pal {
+  border-radius: var(--ui-r-btn);
+}
+html[data-style="brutal"] .tpl .ck {
+  border-radius: 0;
+  border: 2px solid var(--bc);
+}
+
+/* ---------- Toggle Switch ---------- */
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .sw-track {
+  background: var(--ui-in-bg);
+  border: var(--ui-bd);
+  box-shadow: var(--ui-sh-in);
+}
+html[data-style="brutal"] .sw-track {
+  border-radius: 0;
+  background: var(--ui-sf);
+  border: 3px solid var(--bc);
+}
+html[data-style="brutal"] .sw-track i {
+  border-radius: 0;
+  background: var(--bc);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .switch input:checked + .sw-track {
+  background: var(--ui-acc);
+  border-color: var(--ui-bc);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .switch input:checked + .sw-track i {
+  background: var(--ui-on);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .switch input:focus-visible + .sw-track {
+  outline: 2px solid var(--ui-acc);
+  outline-offset: 3px;
+}
+
+/* ---------- Dropdown, Toast, Modals, Alerts, Badges, Tables ---------- */
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .pop-m,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) #toast,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) dialog#helpDlg,
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .cl-consent {
+  background: var(--ui-sf);
+  color: var(--ui-ink);
+  border: var(--ui-bd);
+  border-radius: var(--ui-r);
+  box-shadow: var(--ui-sh-card);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .opt-b {
+  color: var(--ui-ink);
+  border-radius: var(--ui-r-sm);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .opt-b:hover {
+  background: var(--ui-sf2);
+  transform: none;
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .opt-b[aria-checked="true"] {
+  background: var(--ui-sf2);
+  box-shadow: inset 3px 0 0 var(--ui-acc);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) #toast button {
+  color: var(--ui-acc);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .dlg-steps li {
+  background: var(--ui-sf);
+  border: var(--ui-bd);
+  border-radius: var(--ui-r-sm);
+  box-shadow: var(--ui-sh-btn);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .ofw {
+  background: color-mix(in srgb, var(--ui-danger) 14%, var(--ui-sf));
+  color: var(--ui-ink);
+  border-bottom: 1px solid var(--ui-danger);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .net-chip {
+  background: color-mix(in srgb, var(--ui-warn) 16%, var(--ui-sf));
+  color: var(--ui-ink);
+  border: var(--ui-bd);
+  border-radius: var(--ui-r-btn);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .cr-badge {
+  background: var(--ui-acc);
+  color: var(--ui-on);
+  border: var(--ui-bd);
+  border-radius: var(--ui-r-btn);
+  box-shadow: var(--ui-sh-btn);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .credit {
+  background: var(--ui-sf);
+  border: var(--ui-bd);
+  border-radius: var(--ui-r);
+  box-shadow: var(--ui-sh-btn);
+  color: var(--ui-mut);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .cr-name {
+  background: none;
+  -webkit-text-fill-color: var(--ui-ink);
+  color: var(--ui-ink);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .seo-table-wrap {
+  border: var(--ui-bd);
+  border-radius: var(--ui-r);
+  box-shadow: var(--ui-sh-card);
+  background: var(--ui-sf);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .seo-table th {
+  background: var(--ui-sf2);
+  color: var(--ui-ink);
+  border-bottom: 1px solid var(--line);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .seo-table td {
+  color: var(--ui-mut);
+  border-bottom: 1px solid var(--line);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .faq-item summary {
+  color: var(--ui-ink);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .faq-item .faq-a {
+  color: var(--ui-mut);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .contact-email-box {
+  background: var(--ui-sf2);
+  border: var(--ui-bd);
+  border-radius: var(--ui-r-sm);
+  color: var(--ui-ink);
+}
+
+/* ---------- Preview Stage (keep A4 .page untouched!) ---------- */
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .stage {
+  background-color: var(--ui-bg);
+  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.6px);
+  box-shadow: var(--ui-sh-in);
+}
+html[data-style="brutal"] .stage {
+  background-color: var(--ui-sf2);
+}
+html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .sheetwrap {
+  background: #ffffff;
+  border-radius: 0;
+}
+html[data-style="brutal"] .sheetwrap {
+  border: 3px solid var(--bc);
+  box-shadow: 8px 8px 0 var(--bc);
+}
+
+/* ---------- Mobile floating bar & peek drawer ---------- */
+@media (max-width: 899px) {
+  html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .vbar,
+  html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) #peek:not([hidden]) {
+    background: var(--ui-sf);
+    border: var(--ui-bd);
+    border-radius: var(--ui-r);
+    box-shadow: var(--ui-sh-card);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .vbar .seg {
+    text-shadow: none;
+    color: var(--ui-ink);
+  }
+  html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) .vbar .seg[aria-pressed="true"] {
+    background: var(--ui-acc);
+    color: var(--ui-on);
+    box-shadow: var(--ui-sh-btn);
+  }
+  html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) #peek .pb2 {
+    background: var(--ui-bg);
+  }
+}
+
+/* ---------- Print isolation ---------- */
+@media print {
+  html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) body {
+    background: #fff !important;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) *,
+  html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) *::before,
+  html:is([data-style="neu"], [data-style="clay"], [data-style="brutal"], [data-style="chunky"], [data-style="sketch"]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   Chunky 3D keys — ambient glow blobs & floating 3-layer isometric hero stack
+   ========================================================================== */
+.chunky-stack {
+  display: none;
+}
+html[data-style="chunky"] body::before,
+html[data-style="chunky"] body::after {
+  display: block !important;
+  opacity: var(--blob-op, 0.5);
+}
+html[data-style="chunky"] body::before {
+  inset: -25% -15% auto -15%;
+  height: 75vh;
+  background: radial-gradient(40% 50% at 20% 35%, var(--acc2), transparent 72%);
+  animation: none !important;
+}
+html[data-style="chunky"] body::after {
+  inset: auto -15% -25% -15%;
+  height: 75vh;
+  background: radial-gradient(38% 50% at 82% 65%, var(--acc3), transparent 72%);
+  animation: none !important;
+}
+html[data-style="chunky"] .nav {
+  border-bottom: 2px solid var(--bc);
+  box-shadow: 0 4px 0 var(--bc);
+}
+html[data-style="chunky"] .btn--primary {
+  background: var(--pr);
+  color: var(--ui-on);
+  border: 2px solid var(--bc);
+  box-shadow: 0 5px 0 var(--bc);
+}
+html[data-style="chunky"] .btn--primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--bc);
+}
+html[data-style="chunky"] .btn--primary:active:not(:disabled) {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 var(--bc);
+}
+html[data-style="chunky"] .btn--ghost {
+  background: transparent;
+  border: 2px solid transparent;
+  box-shadow: none;
+}
+html[data-style="chunky"] .mode,
+html[data-style="chunky"] .tabs {
+  background: var(--ui-bg);
+  border: 2px solid var(--bc);
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.22);
+}
+html[data-style="chunky"] .seg[aria-pressed="true"],
+html[data-style="chunky"] .tab[aria-selected="true"] {
+  background: var(--pr);
+  color: var(--ui-on);
+  box-shadow: 0 3px 0 var(--bc);
+}
+html[data-style="chunky"] .tab[aria-selected="true"] .tn {
+  background: var(--ui-on);
+  color: var(--pr);
+}
+html[data-style="chunky"] .seg[aria-pressed="true"]::after,
+html[data-style="chunky"] .tab[aria-selected="true"]::after {
+  display: none;
+}
+html[data-style="chunky"] .sw-track {
+  border: 2px solid var(--bc);
+  background: var(--ui-bg);
+}
+html[data-style="chunky"] .switch input:checked + .sw-track {
+  background: var(--pr);
+  border-color: var(--bc);
+}
+html[data-style="chunky"] .sheetwrap {
+  border: 2px solid var(--bc);
+  box-shadow: 0 10px 0 var(--bc), 0 24px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* 3D Isometric Hero Stack (strictly Chunky 3D mode, desktop only) */
+@media (min-width: 900px) {
+  html[data-style="chunky"] .hero .boot {
+    display: none;
+  }
+  html[data-style="chunky"] .chunky-stack {
+    display: grid;
+    place-items: center;
+    width: 148px;
+    height: 112px;
+    flex: none;
+    perspective: 720px;
+    pointer-events: none;
+  }
+  html[data-style="chunky"] .ck-iso {
+    position: relative;
+    width: 82px;
+    height: 102px;
+    transform-style: preserve-3d;
+    transform: rotateX(calc(58deg + var(--ck-rx, 0deg))) rotateZ(calc(-38deg + var(--ck-rz, 0deg)));
+    transition: transform 0.22s ease-out;
+  }
+  html[data-style="chunky"] .ck-layer {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    border: 2px solid var(--bc);
+    will-change: transform;
+  }
+  html[data-style="chunky"] .ck-l1 {
+    background: var(--ui-sf);
+    box-shadow: 0 6px 0 var(--bc);
+    transform: translateZ(0);
+    animation: ckBob1 6s ease-in-out infinite;
+  }
+  html[data-style="chunky"] .ck-l2 {
+    background: linear-gradient(135deg, var(--acc2), var(--ui-sf2));
+    box-shadow: 0 6px 0 var(--bc);
+    transform: translateZ(48px);
+    animation: ckBob2 6s ease-in-out -2s infinite;
+  }
+  html[data-style="chunky"] .ck-l3 {
+    background: linear-gradient(135deg, var(--pr), var(--acc3));
+    box-shadow: 0 0 28px color-mix(in srgb, var(--pr) 55%, transparent);
+    transform: translateZ(96px);
+    animation: ckBob3 6s ease-in-out -4s infinite;
+  }
+}
+@keyframes ckBob1 {
+  0%, 100% { transform: translateZ(0); }
+  50% { transform: translateZ(24px); }
+}
+@keyframes ckBob2 {
+  0%, 100% { transform: translateZ(48px); }
+  50% { transform: translateZ(72px); }
+}
+@keyframes ckBob3 {
+  0%, 100% { transform: translateZ(96px); }
+  50% { transform: translateZ(120px); }
+}
+html.lite[data-style="chunky"] .ck-layer {
+  animation-play-state: paused !important;
+}
+
+/* ==========================================================================
+   Hand-drawn sketch — subtle paper texture, marker outlines, tilt hover
+   ========================================================================== */
+html[data-style="sketch"] body {
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--bc) 10%, transparent) 1px, transparent 1px),
+    radial-gradient(color-mix(in srgb, var(--bc) 6%, transparent) 1px, transparent 1px);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+html[data-style="sketch"] .nav {
+  border-bottom: 2px solid var(--bc);
+  box-shadow: 0 3px 0 var(--bc);
+}
+html[data-style="sketch"] .btn {
+  border: 2px solid var(--bc);
+  border-radius: 14px 4px 16px 5px;
+  box-shadow: 2px 2px 0 var(--bc);
+  font-weight: 700;
+}
+html[data-style="sketch"] .btn:hover:not(:disabled) {
+  transform: rotate(-1.2deg);
+  box-shadow: 3px 3px 0 var(--bc);
+}
+html[data-style="sketch"] .btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--bc);
+}
+html[data-style="sketch"] .btn--primary {
+  background: var(--pr);
+  color: var(--ui-on);
+  border: 2px solid var(--bc);
+}
+html[data-style="sketch"] .btn--ghost {
+  background: transparent;
+  border: 2px solid transparent;
+  box-shadow: none;
+}
+html[data-style="sketch"] .panel,
+html[data-style="sketch"] .card,
+html[data-style="sketch"] .uni-block,
+html[data-style="sketch"] .uni-panel,
+html[data-style="sketch"] .cdcard,
+html[data-style="sketch"] details.tsz,
+html[data-style="sketch"] .who,
+html[data-style="sketch"] .pop-m,
+html[data-style="sketch"] dialog#helpDlg,
+html[data-style="sketch"] #toast {
+  border: 2px solid var(--bc);
+  border-radius: 14px 4px 16px 5px;
+  box-shadow: 3px 3px 0 var(--bc);
+}
+html[data-style="sketch"] .fld input,
+html[data-style="sketch"] .fld select,
+html[data-style="sketch"] .preset-row select,
+html[data-style="sketch"] .stp input,
+html[data-style="sketch"] .uni-search input,
+html[data-style="sketch"] .exp-row select {
+  background: var(--ui-sf);
+  border: 2px solid var(--bc);
+  border-radius: 14px 4px 16px 5px;
+}
+html[data-style="sketch"] .mode,
+html[data-style="sketch"] .tabs {
+  background: var(--ui-sf);
+  border: 2px solid var(--bc);
+  border-radius: 14px 4px 16px 5px;
+}
+html[data-style="sketch"] .seg[aria-pressed="true"],
+html[data-style="sketch"] .tab[aria-selected="true"] {
+  background: var(--pr);
+  color: var(--ui-on);
+  border-radius: 11px 3px 12px 4px;
+  box-shadow: 2px 2px 0 var(--bc);
+}
+html[data-style="sketch"] .seg[aria-pressed="true"]::after,
+html[data-style="sketch"] .tab[aria-selected="true"]::after {
+  display: none;
+}
+html[data-style="sketch"] .sw-track {
+  border: 2px solid var(--bc);
+  border-radius: 14px 4px 16px 5px;
+  background: var(--ui-bg);
+}
+html[data-style="sketch"] .sw-track i {
+  border-radius: 6px 2px 7px 3px;
+  background: var(--bc);
+}
+html[data-style="sketch"] .switch input:checked + .sw-track {
+  background: var(--pr);
+  border-color: var(--bc);
+}
+html[data-style="sketch"] .sheetwrap {
+  border: 2px solid var(--bc);
+  box-shadow: 5px 5px 0 var(--bc);
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-style="chunky"] .ck-layer {
+    animation: none !important;
+  }
+}
