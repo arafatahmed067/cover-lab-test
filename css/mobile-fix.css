@@ -1,0 +1,164 @@
+/* CoverLab mobile + PWA layout fixes (loaded LAST, after ui-styles.css)
+ *
+ * Root causes this file fixes:
+ *  1. The top bar (brand + About/Tutorials + Offline chip + Effects + UI + Theme) was wider than a phone,
+ *     so the right-hand buttons were pushed off-screen and clipped by html{overflow-x:hidden}.
+ *     It is worst in the installed PWA, where the "Offline" chip is often visible too.
+ *  2. Installed apps with a notch / rounded corners need safe-area padding on the top bar, the sides
+ *     and the bottom dock. The old `.wrap{padding:0 14px}` rule threw the side safe-area away.
+ *  3. Dropdown menus (UI / Theme) were anchored to their own button and could run past the screen edge.
+ *
+ * Nothing here removes or renames a feature. It only re-spaces things inside media queries.
+ */
+
+/* ---------- safe-area aware nav height (all widths, harmless where inset = 0) ---------- */
+:root { --nav: calc(64px + env(safe-area-inset-top, 0px)); }
+.nav { padding-top: env(safe-area-inset-top, 0px); }
+
+/* ---------- tablets and phones ---------- */
+@media (max-width: 899px) {
+  :root { --nav: calc(60px + env(safe-area-inset-top, 0px)); }
+
+  html .wrap {
+    padding-left: max(14px, env(safe-area-inset-left, 0px));
+    padding-right: max(14px, env(safe-area-inset-right, 0px));
+  }
+
+  /* top bar: never wider than the screen */
+  html .nav .wrap { gap: 8px; }
+  html .brand { flex: 0 1 auto; min-width: 0; }
+  html .brand span { white-space: nowrap; }
+  html .nav-r { flex: 0 0 auto; min-width: 0; gap: 4px; }
+  html .nav-r .btn { flex: none; }
+
+  /* menus open under the bar, right-aligned to the screen, never wider than the screen */
+  html .nav-r .pop { position: static; }
+  html .pop-m {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: max(8px, env(safe-area-inset-right, 0px));
+    left: auto;
+    width: min(264px, calc(100vw - 16px));
+    max-height: calc(100dvh - var(--nav) - 24px);
+    overflow-y: auto;
+  }
+
+  /* bottom dock: keeps clear of the home indicator and side cut-outs, buttons can shrink instead of overflowing */
+  html .vbar {
+    left: max(10px, env(safe-area-inset-left, 0px));
+    right: max(10px, env(safe-area-inset-right, 0px));
+    bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+    padding: 6px;
+    gap: 6px;
+    align-items: center;
+  }
+  html .vbar .mode { flex: 1 1 0; min-width: 0; margin: 0; }
+  html .vbar .mode .seg { min-width: 0; padding: 0 4px; font-size: 14px; white-space: nowrap; }
+  html .vbar > .btn { flex: none; }
+
+  html #peek:not([hidden]) {
+    left: max(8px, env(safe-area-inset-left, 0px));
+    right: max(8px, env(safe-area-inset-right, 0px));
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - var(--nav) - 90px - env(safe-area-inset-bottom, 0px));
+  }
+  html #toast { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+  html .cl-consent {
+    left: max(12px, env(safe-area-inset-left, 0px));
+    right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+  html footer.foot { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+
+  /* preview toolbar: tidy rows, nothing sticks out */
+  html .pv-head { justify-content: space-between; row-gap: 8px; }
+  html .pv-head .grp { flex: 0 0 auto; max-width: 100%; }
+  html .pv-head .btn,
+  html .pv-head .btn--sm { height: 36px; }
+  html .pv-head .btn--icon { width: 36px; }
+  html .pv-head .pct { min-width: 40px; }
+  html .pv-head .tnav .lbl {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* form: long rows wrap instead of poking out */
+  html .step-nav { flex-wrap: wrap; }
+  html .step-nav .btn { min-width: 0; }
+  html .fld input[type="date"] { min-width: 0; max-width: 100%; }
+  html .tabs4 .tab .tl { max-width: 100%; }
+}
+
+/* ---------- editor page: nav links live in the footer on small screens ---------- */
+@media (max-width: 760px) {
+  html body[data-page-group="editor"] .nav-links { display: none; }
+  html .nav-r #themeBtn span { display: none; }
+  html .nav-r .btn { padding: 0 10px; }
+  html .nav-r #themeBtn { width: 44px; padding: 0; }
+  /* UI style button: the 4-squares icon read as "apps / menu" on phones, so show the word "UI" instead */
+  html .nav-r #uiBtn svg { display: none; }
+  html .nav-r #uiBtn span { display: inline; font-weight: 800; letter-spacing: .02em; }
+  html .nav-r #uiBtn { width: auto; min-width: 44px; padding: 0 12px; }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 640px) {
+  html .brand svg { width: 32px; height: 32px; }
+  html .brand span { font-size: 17px; }
+  html .nav-r .btn { width: 40px; height: 40px; padding: 0; }
+  html .nav-r #themeBtn { width: 40px; }
+  html .nav-r #uiBtn { width: auto; min-width: 40px; padding: 0 10px; font-size: 14px; }
+
+  /* "Offline" chip becomes a compact pill so it fits beside the buttons */
+  html .net-chip { height: 32px; padding: 0 9px; gap: 6px; font-size: 11px; }
+  html .net-chip i { width: 7px; height: 7px; }
+
+  /* saved courses: select on its own row, three equal buttons below */
+  html .preset-row select { flex: 1 1 100%; min-width: 0; }
+  html .preset-row .btn { flex: 1 1 0; min-width: 0; padding: 0 8px; font-size: 14px; }
+
+  /* university logo actions: equal width, aligned */
+  html .uni-actions { flex: 1 1 100%; }
+  html .uni-actions .btn { flex: 1 1 auto; min-height: 40px; justify-content: center; }
+  html .uni-controls-row { gap: 8px; }
+
+  /* bottom of the form */
+  html .form-foot .btn { flex: 1 1 130px; }
+  html .step-nav .btn { padding: 0 12px; font-size: 14px; }
+
+  /* privacy bar buttons share the full width */
+  html .cl-consent-act { width: 100%; }
+  html .cl-consent-act .btn { flex: 1 1 0; }
+}
+
+/* ---------- very narrow phones (320 to 380) ---------- */
+@media (max-width: 380px) {
+  html .wrap {
+    padding-left: max(12px, env(safe-area-inset-left, 0px));
+    padding-right: max(12px, env(safe-area-inset-right, 0px));
+  }
+  html .nav .wrap { gap: 6px; }
+  html .brand { gap: 8px; }
+  html .brand span { font-size: 16px; }
+  html .nav-r { gap: 2px; }
+  /* chip shows just the status dot; the "Offline" word returns above 380px */
+  html .net-chip { font-size: 0; width: 32px; padding: 0; justify-content: center; gap: 0; }
+  html .net-chip i { width: 9px; height: 9px; }
+  html .panel.form { padding: 12px; }
+  html details.card > summary { flex-wrap: wrap; row-gap: 0; padding-top: 6px; padding-bottom: 6px; }
+  html details.card > summary small { display: none; }
+  html .tabs4 .tab { font-size: 12.5px; }
+  html .vbar { gap: 4px; padding: 5px; }
+  html .vbar > .btn.btn--icon,
+  html #installBtn2,
+  html #pdfBtn2 { width: 42px; }
+  html .pv-head .btn { padding: 0 9px; }
+  html .pv-head .pct { min-width: 44px; }
+}
+
+/* ---------- short landscape phones / installed app turned sideways ---------- */
+@media (max-width: 899px) and (max-height: 520px) {
+  html .app .pv { min-height: 300px; }
+}
