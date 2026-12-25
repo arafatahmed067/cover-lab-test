@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Exclude internal docs directory from search indexing
+Disallow: /docs/
+
+Sitemap: https://coverlab-jet.vercel.app/sitemap.xml
