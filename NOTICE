@@ -1,0 +1,25 @@
+CoverLab — Third-Party & Asset Notice
+
+CoverLab is an independent personal project by Arafat Ahmed. It is not
+affiliated with, endorsed by, or an official service of any university.
+
+University Names & Logos
+University names and emblem files under `assets/universities/` remain the
+trademarks/property of their respective institutions and are provided solely
+for students preparing their own academic cover pages. See `docs/LOGO_SOURCES.md`
+for source details.
+
+Self-Hosted Fonts
+Font files under `fonts/` (Inter, Source Serif 4, Merriweather, Playfair
+Display, Space Grotesk, JetBrains Mono, Hind Siliguri, Noto Serif Bengali) are
+distributed under the SIL Open Font License (OFL) 1.1.
+
+Academic Ornaments
+Inline SVG ornaments added under `js/canvas-panels.js` (Graduation cap, Open
+book, Shield, Seal, Flourish, Wave rule) are original vector shapes released
+under the MIT License.
+
+Takedown Requests
+If you represent a university and want a logo removed or replaced, please open
+an issue using the University Request template or contact the maintainer listed
+on `/about`.
