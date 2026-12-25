@@ -1,7 +1,0 @@
-# not part of the public site
-docs
-README.md
-tests
-package.json
-*.log
-.DS_Store
